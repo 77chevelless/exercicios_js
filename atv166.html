@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 11</title>
+</head>
+<body>
+
+    <h2>Form Controls</h2>
+
+    <form>
+        <label for="quantidade">Escolha a Quantidade Desejada:</label><br><br>
+
+        <select id="quantidade" name="quantidade">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option selected>4</option>
+            <option>5</option>
+        </select>
+
+        <br><br>
+
+        <button type="button" onclick="confirmarEnvio()">
+            Enviar
+        </button>
+    </form>
+
+    <script>
+        function confirmarEnvio() {
+            alert("Deseja confirmar o envio?");
+        }
+    </script>
+
+</body>
+</html>

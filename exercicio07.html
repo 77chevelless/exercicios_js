@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viagem para a Praia</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background-color: #87CEEB;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container{
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+    }
+
+    input, select, button{
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+
+    button{
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover{
+        background-color: #0056b3;
+    }
+
+    #resultado{
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Planejamento de Férias</h2>
+
+    <label>Está chovendo?</label>
+    <select id="chuva">
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+    </select>
+
+    <label>Temperatura (°C):</label>
+    <input type="number" id="temperatura" placeholder="Digite a temperatura">
+
+    <button onclick="verificarPraia()">Verificar</button>
+
+    <p id="resultado"></p>
+</div>
+
+<script>
+function verificarPraia() {
+    let chuva = document.getElementById("chuva").value;
+    let temperatura = Number(document.getElementById("temperatura").value);
+
+    if (chuva === "nao" && temperatura > 25) {
+        document.getElementById("resultado").innerHTML = "🏖️ Vamos para a praia!";
+        document.getElementById("resultado").style.color = "green";
+    } else {
+        document.getElementById("resultado").innerHTML = "🌧️ Precisamos escolher outro destino!";
+        document.getElementById("resultado").style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 04 - Conceito do Aluno</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        label, input, button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        input {
+            padding: 8px;
+            box-sizing: border-box;
+            text-transform: uppercase;
+        }
+        button {
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Avaliação de Conceito</h2>
+    <label for="campoConceito">Digite o conceito do aluno (A, B, C, D, E ou F):</label>
+    <input type="text" id="campoConceito" maxlength="1" placeholder="Ex: A">
+    
+    <button onclick="verificarConceito()">Verificar Significado</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function verificarConceito() {
+    var conceito = document.getElementById("campoConceito").value.toUpperCase().trim();
+    var resultadoDiv = document.getElementById("resultado");
+    var significado = "";
+
+    switch (conceito) {
+        case 'A':
+            significado = "Excelente";
+            break;
+        case 'B':
+            significado = "Ótimo";
+            break;
+        case 'C':
+            significado = "Bom";
+            break;
+        case 'D':
+            significado = "Regular";
+            break;
+        case 'E':
+            significado = "Ruim";
+            break;
+        case 'F':
+            significado = "Nos vemos de novo ano que vem...";
+            break;
+        default:
+            significado = "Erro: Conceito inexistente!";
+            break;
+    }
+
+    resultadoDiv.innerHTML = significado;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Login</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login{
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        width: 300px;
+    }
+
+    h2{
+        text-align: center;
+        color: #333;
+    }
+
+    input{
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    button{
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover{
+        background: #0056b3;
+    }
+
+    #mensagem{
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login">
+    <h2>Login</h2>
+
+    <input type="text" id="usuario" placeholder="Nome de usuário">
+
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="verificarLogin()">Entrar</button>
+
+    <p id="mensagem"></p>
+</div>
+
+<script>
+function verificarLogin() {
+    let usuario = document.getElementById("usuario").value;
+    let senha = document.getElementById("senha").value;
+
+    // Usuário e senha corretos
+    if(usuario === "admin" && senha === "1234"){
+        document.getElementById("mensagem").innerHTML = "Acesso permitido";
+        document.getElementById("mensagem").style.color = "green";
+    } else {
+        document.getElementById("mensagem").innerHTML = "Acesso negado";
+        document.getElementById("mensagem").style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
